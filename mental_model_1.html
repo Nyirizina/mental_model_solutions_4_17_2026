@@ -3,13 +3,8 @@
     <head>
         <title>Todo_list</title>
         <style>
-        #todolist{
-                display: flex;
-                list-style: none;
-                
-
-                
-
+            li{
+                display:block;
             }
         </style>
     </head>
@@ -18,11 +13,12 @@
         <input type="text" id="todoitem" placeholder="Enter a todo item" required>
         <input type="button" id="add_button" value="Add">
         <ul id="todolist"></ul>
+        
         <script>
+            const add_button=document.getElementById("add_button")
             add_button.addEventListener("click",
             function addtolist(){
                 const selector= document.getElementById("todoitem")
-                const add_button=document.getElementById("add_button")
                 const list=document.getElementById("todolist")
                 const item_add = selector.value.trim()
                 if(item_add === ""){
@@ -31,12 +27,12 @@
                 else{
                     const check_box=document.createElement("input")
                     check_box.setAttribute("type", "checkbox")
-                    list.appendChild(check_box)
+                   
+                    
                     const item = document.createElement("li");
-                    item.textContent = item_add;
-                    list.appendChild(item);
+                   
                     const delete_button = document.createElement("button");
-                    list.appendChild(delete_button);
+                    
                     check_box.addEventListener("change", function(){
                         if(check_box.checked){
                             item.style.textDecoration = "line-through";
@@ -48,15 +44,16 @@
                     delete_button.textContent = "Remove";
                     delete_button.addEventListener("click", function(){
                         list.removeChild(item);
-                        list.removeChild(delete_button);
-                        list.removeChild(check_box);
                     })
-
-                    
+                    list.appendChild(item);
+                    item.textContent = item_add;
+                    item.prepend(check_box);
+                    item.appendChild(delete_button); 
+                }
                     
                      
                     
-                }
+                
 
                 
 
